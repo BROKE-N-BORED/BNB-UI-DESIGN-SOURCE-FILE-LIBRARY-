@@ -44,6 +44,14 @@ It should be ongoing and fun, like middle-school science software, with real mea
 
 Real Windows-style menus and drop-down menus. Collapsible headers in panels. Proper navigation, not a flat wall of controls.
 
+### Quality with simplicity (2026-12-16)
+
+Every finished product must be easy, simple, and automated enough that Joshua does not have to ask AI how to use a program he built. Complicated and manual work code can do stays hidden in the background and is done by code. Settings that truly need a person get dynamic coding, so they are automatically set for the most part. People get results without first taking forever to learn the software.
+
+The project decides the distinction. Never hide controls the work requires him to see and use: a DAW keeps its producer controls. Automation hides the busywork, not the instrument.
+
+No same generic AI template across projects. The Broke n' Bored signature is glass and vision blur, high-end, classy, and professional, with each project still itself. Quality with simplicity covers the design, the result, the functions, and the performance. If he has to ask how to use it, it is not designed well enough yet.
+
 ### Every release
 
 Every published release must come with an installer to a desktop executable that installs or updates all dependencies for the project. And it must come with a creative and beautiful desktop icon image.
@@ -99,6 +107,7 @@ The philosophy behind this rule is Part 1 of this document: take really complex 
 - **U37 — Real measurements, shown like science software.** Live graphs and stats, real numbers, fun and ongoing — middle-school science software feel. Measurements are display, not controls: the user watches, the backend adjusts. (Design philosophy, 2026-11-13.)
 - **U38 — Real Windows-style menus.** A proper menu bar, real drop-down menus, collapsible headers in panels. (Design philosophy, 2026-11-13.)
 - **U39 — Model and size choices are guided, not raw.** Model selection shows what the model does and whether it fits this PC; the backend picks the right size and settings for the machine. Never make the user guess at sizes or specs. (Design philosophy, 2026-11-13.)
+- **U41 — Easy, automated, quality with simplicity.** Every project finishes easy, simple, and automated enough that Joshua does not have to ask AI how to use a program he built. Complicated/manual work code can do stays in the background; settings that truly need a person get dynamic coding so they are automatically set for the most part; results come without first learning the software. Never hide controls the project requires him to see and use (a DAW keeps its producer controls). No same generic AI template across projects: glass/vision-blur, high-end, classy, professional signature, each project still itself. Covers design, result, functions, and performance. (Joshua, 2026-12-16.)
 
 ### 2. Delivery — part of the experience
 
