@@ -108,6 +108,27 @@ The philosophy behind this rule is Part 1 of this document: take really complex 
 - **U38 — Real Windows-style menus.** A proper menu bar, real drop-down menus, collapsible headers in panels. (Design philosophy, 2026-11-13.)
 - **U39 — Model and size choices are guided, not raw.** Model selection shows what the model does and whether it fits this PC; the backend picks the right size and settings for the machine. Never make the user guess at sizes or specs. (Design philosophy, 2026-11-13.)
 - **U41 — Easy, automated, quality with simplicity.** Every project finishes easy, simple, and automated enough that Joshua does not have to ask AI how to use a program he built. Complicated/manual work code can do stays in the background; settings that truly need a person get dynamic coding so they are automatically set for the most part; results come without first learning the software. Never hide controls the project requires him to see and use (a DAW keeps its producer controls). No same generic AI template across projects: glass/vision-blur, high-end, classy, professional signature, each project still itself. Covers design, result, functions, and performance. (Joshua, 2026-12-16.)
+- **U42 — Secure by design, against what actually applies.** Every project must be secure against the attacks below when they apply to that project — web, accounts, payments, AI, servers, files, whatever it actually has. Check applicability instead of assuming: never bolt irrelevant web controls onto an offline desktop app, and never ship with an applicable one unhandled. Security stays easy and automated for the user (U41) — the code does this work in the background, the person is not handed a security chore. (Joshua, 2026-12-16.)
+  1. **Login check skipped in middleware** — check authentication and authorization server-side on every protected route and action, never only in middleware or a header.
+  2. **Exposed .git repository** — never serve `.git` or other version-control folders; deploy only built output.
+  3. **Public storage buckets** — buckets private by default, signed short-lived URLs, per-user access rules.
+  4. **Price from the browser** — never trust client-provided prices or totals; recalculate price, quantity, and discounts server-side.
+  5. **Credential stuffing** — rate limits and lockouts, breached-password checks, MFA where accounts matter.
+  6. **Open database** — the database is never public; private network, real credentials, least-privilege access.
+  7. **Compromised third-party script or CDN** — self-host what matters, or pin exact versions and verify integrity hashes; no unvetted remote scripts.
+  8. **SMS pumping** — caps per number, per account, and per day; verify the request is real before sending paid messages.
+  9. **Prompt injection** — untrusted content is data, never instructions; AI actions stay inside checked permissions.
+  10. **Weak token secret** — long random secrets, kept out of code and out of the repo, rotated when exposed.
+  11. **Race condition** — atomic transactions, locks where needed, idempotency keys so a repeated request cannot double-spend or double-claim.
+  12. **Account pre-hijacking** — verify email ownership before the account is trusted, and invalidate any sessions or credentials created before verification.
+  13. **Subdomain takeover** — remove dangling DNS records when a service goes away; audit subdomains.
+  14. **SSRF** — allowlists for server-side requests; block private and internal addresses, including after redirects.
+  15. **Path traversal** — canonicalize every file path and confine it to its allowed folder; reject anything that escapes.
+  16. **Password reset poisoning** — reset links use a fixed known domain, never a request-supplied host; tokens single-use and short-lived.
+  17. **Source maps** — no production source maps exposing private code.
+  18. **Clickjacking** — frame protections so other sites cannot embed the app and trick clicks.
+  19. **Open redirect** — redirects go to an allowlist of known destinations only.
+  20. **User enumeration** — generic errors and timing on login, signup, and reset, so nobody can probe which accounts exist.
 
 ### 2. Delivery — part of the experience
 
